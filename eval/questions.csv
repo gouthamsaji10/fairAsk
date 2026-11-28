@@ -1,0 +1,31 @@
+id,type,question,expected_source,expected_page,expected_keywords
+1,answerable,How many weeks of paid annual leave does a full-time employee get each year?,Fair-Work-Information-Statement.pdf,2,4 weeks
+2,answerable,How many days of paid compassionate leave can a full-time employee take?,Fair-Work-Information-Statement.pdf,2,2 days
+3,answerable,I'm a casual. Do I get any paid family and domestic violence leave?,Fair-Work-Information-Statement.pdf,2,10 days
+4,answerable,What is the national minimum wage per hour for a full-time adult employee from 1 July 2026?,Fair-Work-Information-Statement.pdf,1,26.44
+5,answerable,What is the minimum hourly rate for an adult casual employee with no award or agreement?,Fair-Work-Information-Statement.pdf,1,33.05
+6,answerable,"If I ask for flexible working arrangements, how long does my employer have to reply?",Fair-Work-Information-Statement.pdf,3,21 days
+7,answerable,How long do I have to lodge an unfair dismissal claim?,Fair-Work-Information-Statement.pdf,3,21
+8,answerable,How much notice must my employer give me if I have worked there for 2 years?,Dismissal - Fair Work Ombudsman.pdf,3,2 weeks
+9,answerable,Do employees over 45 get extra notice when they are dismissed?,Dismissal - Fair Work Ombudsman.pdf,3,45;extra week
+10,answerable,What are some examples of serious misconduct?,Dismissal - Fair Work Ombudsman.pdf,2,theft;fraud
+11,answerable,How long does a probation period usually last?,Probation - Fair Work Ombudsman.pdf,1,3;6 months
+12,answerable,"If I fail my probation, am I still entitled to notice and my unused annual leave?",Probation - Fair Work Ombudsman.pdf,1,notice;annual leave
+13,answerable,How is paid sick and carer's leave worked out for a part-time employee?,Paid sick and carer's leave - Fair Work Ombudsman.pdf,2,1/26
+14,answerable,Who counts as an immediate family member for carer's leave?,Sick and carer's leave - Fair Work Ombudsman.pdf,2,spouse;sibling
+15,answerable,After how long can a casual employee notify their employer that they want to become permanent?,fg-your-guide-to-casual-employment.pdf,6,6 months
+16,answerable,How long does an employer have to respond in writing when a casual asks to change to permanent?,fg-your-guide-to-casual-employment.pdf,6,21 days
+17,answerable,What is the maximum length of a fixed term contract?,is-fixed-term-contract-information-statement.pdf,1,2 years
+18,answerable,From what date do the limits on fixed term contracts apply?,is-fixed-term-contract-information-statement.pdf,1,6 December 2023
+19,answerable,What date is the Melbourne Cup public holiday in Victoria in 2026?,2026 public holidays - Fair Work Ombudsman.pdf,3,3 November
+20,answerable,When is the Friday before the AFL Grand Final public holiday in Victoria in 2026?,2026 public holidays - Fair Work Ombudsman.pdf,3,25 September
+21,answerable,What date is the Melbourne Cup public holiday in Victoria in 2027?,2027 public holidays - Fair Work Ombudsman.pdf,4,2 November
+22,answerable,Where does most employees' long service leave entitlement come from?,Long service leave - Fair Work Ombudsman.pdf,1,state;territor
+23,answerable,What makes a redundancy genuine?,Redundancy - Fair Work Ombudsman.pdf,1,consultation
+24,answerable,What does an employer have to do before making 15 or more employees redundant?,Redundancy - Fair Work Ombudsman.pdf,2,Services Australia
+25,answerable,How soon after payday should I get my pay slip?,fg-an-employees-guide-to-fixing-workplace-problems.pdf,7,one working day
+26,unanswerable,What is the dress code at Woolworths?,,,
+27,unanswerable,How do I apply for an Australian work visa?,,,
+28,unanswerable,What percentage of my pay must my employer put into my superannuation?,,,
+29,unanswerable,How do I lodge my tax return?,,,
+30,unanswerable,What is the minimum wage in New Zealand?,,,
