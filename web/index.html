@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>fairAsk · Workplace Q&amp;A</title>
+  <meta name="description" content="Clear answers to Australian workplace questions, with the official Fair Work source for every answer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app" data-view="welcome">
+
+    <!-- Navigation rail (desktop) / drawer (mobile) -->
+    <nav class="rail" id="rail" aria-label="Main">
+      <button type="button" class="rail-btn rail-menu" id="rail-toggle" aria-label="Expand navigation" aria-expanded="false">
+        <img src="icons/menu.svg" width="22" height="22" alt="">
+        <span class="rail-label">Menu</span>
+      </button>
+      <button type="button" class="rail-btn rail-new" id="new-chat" aria-label="New conversation">
+        <img src="icons/plus.svg" width="22" height="22" alt="">
+        <span class="rail-label">New conversation</span>
+      </button>
+      <button type="button" class="rail-btn rail-chat" id="rail-chat" aria-label="Workplace Q&amp;A" aria-current="page">
+        <img src="icons/chat.svg" width="22" height="22" alt="">
+        <span class="rail-label">Workplace Q&amp;A</span>
+      </button>
+      <a class="rail-btn rail-help" href="https://www.fairwork.gov.au/about-us/contact-us" target="_blank" rel="noopener" aria-label="Help: contact Fair Work">
+        <img src="icons/help.svg" width="22" height="22" alt="">
+        <span class="rail-label">Help: contact Fair Work</span>
+      </a>
+    </nav>
+
+    <div class="main">
+      <!-- Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <button type="button" class="icon-btn mobile-menu" id="menu-btn" aria-label="Open menu">
+            <img src="icons/menu.svg" width="22" height="22" alt="">
+          </button>
+          <a class="logo" href="/" aria-label="fairAsk home">fair<span>Ask</span></a>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <span class="topbar-name">Workplace Q&amp;A</span>
+        </div>
+        <div class="topbar-controls">
+          <div class="toggle topbar-toggle" role="radiogroup" aria-label="I’m asking as">
+            <button type="button" role="radio" aria-checked="true" data-audience="employee">Employee</button>
+            <button type="button" role="radio" aria-checked="false" data-audience="employer">Employer / HR</button>
+          </div>
+          <label class="state-picker">
+            <img src="icons/pin.svg" width="16" height="16" alt="">
+            <span class="state-full" id="state-full">Victoria</span>
+            <span class="state-short" id="state-short">VIC</span>
+            <img src="icons/chevron-down.svg" width="16" height="16" alt="">
+            <select id="state" aria-label="Your state or territory">
+              <option value="VIC" selected>Victoria</option>
+              <option value="NSW">New South Wales</option>
+              <option value="QLD">Queensland</option>
+              <option value="SA">South Australia</option>
+              <option value="WA">Western Australia</option>
+              <option value="TAS">Tasmania</option>
+              <option value="ACT">Australian Capital Territory</option>
+              <option value="NT">Northern Territory</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <!-- Welcome view -->
+      <main class="welcome" id="welcome">
+        <section class="hero">
+          <div class="hero-heading">
+            <h1>Know your rights.</h1>
+            <p>Clear answers to Australian workplace questions, with the official source for every answer.</p>
+          </div>
+
+          <div class="hero-audience">
+            <span class="hero-audience-label" id="hero-audience-label">I’m asking as</span>
+            <div class="toggle" role="radiogroup" aria-labelledby="hero-audience-label">
+              <button type="button" role="radio" aria-checked="true" data-audience="employee">Employee</button>
+              <button type="button" role="radio" aria-checked="false" data-audience="employer">Employer / HR</button>
+            </div>
+          </div>
+
+          <form class="ask-row" id="welcome-form">
+            <label class="visually-hidden" for="welcome-question">Your workplace question</label>
+            <input class="question-input" id="welcome-question" type="text" placeholder="Ask a workplace question…" autocomplete="off" maxlength="500" required>
+            <button type="submit" class="ask-btn">Ask</button>
+          </form>
+
+          <div class="suggestions">
+            <p>Try asking</p>
+            <div class="chips">
+              <button type="button" class="chip">How much annual leave do I get?</button>
+              <button type="button" class="chip">How much notice do I give when I resign?</button>
+              <button type="button" class="chip">Do casuals get paid sick leave?</button>
+              <button type="button" class="chip chip-desktop">When is the Melbourne Cup public holiday?</button>
+            </div>
+          </div>
+        </section>
+        <footer class="welcome-footer">
+          General information, not legal advice. <span class="d-desktop">fairAsk is an independent guide, not a government service.</span><span class="d-mobile">Independent guide, not a government service.</span>
+        </footer>
+      </main>
+
+      <!-- Chat view -->
+      <div class="chat" id="chat" hidden>
+        <section class="conversation" aria-label="Conversation">
+          <div class="thread" id="thread" aria-live="polite"></div>
+          <div class="composer-area">
+            <form class="composer" id="composer-form">
+              <label class="visually-hidden" for="composer-question">Ask a follow-up question</label>
+              <input id="composer-question" type="text" placeholder="Ask a follow-up question…" autocomplete="off" maxlength="500" required>
+              <button type="submit" class="send-btn" aria-label="Send">
+                <img src="icons/arrow-up.svg" width="20" height="20" alt="">
+              </button>
+            </form>
+            <p class="disclaimer">
+              <span class="d-desktop">General information, not legal advice. fairAsk is an independent guide, not a government service. Always check the original source.</span>
+              <span class="d-mobile">General information, not legal advice. Check the original source.</span>
+            </p>
+          </div>
+        </section>
+
+        <aside class="sources-panel" id="sources" aria-labelledby="sources-title">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="panel-heading">
+            <div>
+              <h2 id="sources-title">Sources <span class="sources-count" id="sources-count"></span></h2>
+              <p class="sources-for" id="sources-for"></p>
+            </div>
+            <button type="button" class="icon-btn sheet-close" id="sheet-close" aria-label="Close sources">
+              <img src="icons/close.svg" width="22" height="22" alt="">
+            </button>
+          </div>
+          <div class="source-list" id="source-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
