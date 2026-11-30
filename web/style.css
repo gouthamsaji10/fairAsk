@@ -492,6 +492,43 @@ img { display: block; }
 
 .scrim { position: fixed; inset: 0; z-index: 25; background: var(--color-overlay-scrim); }
 
+/* Role and state lock once a conversation has started */
+.is-locked { opacity: 0.55; cursor: not-allowed; }
+.is-locked button, .is-locked select { pointer-events: none; } /* clicks reach the wrapper, which shows the toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 112px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 10px 10px 16px;
+  border-radius: 12px;
+  background: var(--color-text-primary);
+  color: var(--color-text-on-brand);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 6px 20px rgba(23, 54, 74, 0.25);
+  transform: translateX(-50%);
+}
+.toast button {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-text-on-brand);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.toast button:hover { background: rgba(255, 255, 255, 0.26); }
+
 /* ---------- Mobile (phones and narrow windows) ---------- */
 @media (max-width: 900px) {
   .rail {
