@@ -23,6 +23,9 @@ const sourcesFor = document.getElementById('sources-for');
 const sourcesCount = document.getElementById('sources-count');
 const scrim = document.getElementById('scrim');
 const railToggle = document.getElementById('rail-toggle');
+const toast = document.getElementById('toast');
+const lockableControls = document.querySelectorAll('.toggle, .state-picker');
+let toastTimer = null;
 
 const session = {
   audience: 'employee',
@@ -30,6 +33,7 @@ const session = {
   entries: [],     // one per question: {id, question, status, answer, sources, error, el}
   selectedId: null,
   busy: false,
+  locked: false,   // role and state are fixed once a conversation starts
   nextId: 1,
 };
 
@@ -108,6 +112,37 @@ function syncStateLabel() {
 }
 stateSelect.addEventListener('change', syncStateLabel);
 syncStateLabel();
+
+// Role and state lock after the first question, so one conversation never mixes
+// an employee and an employer view (or two states). "New conversation" unlocks them.
+function setLocked(locked) {
+  session.locked = locked;
+  document.querySelectorAll('[data-audience]').forEach((b) => { b.disabled = locked; });
+  stateSelect.disabled = locked;
+  lockableControls.forEach((el) => {
+    el.classList.toggle('is-locked', locked);
+    el.setAttribute('aria-disabled', String(locked));
+    if (locked) el.title = 'Start a new conversation to change this';
+    else el.removeAttribute('title');
+  });
+  if (!locked) hideToast();
+}
+function showLockedToast() {
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4000);
+}
+function hideToast() {
+  toast.hidden = true;
+  clearTimeout(toastTimer);
+}
+lockableControls.forEach((el) => {
+  el.addEventListener('click', (e) => {
+    if (!session.locked) return;
+    e.preventDefault();
+    showLockedToast();
+  });
+});
 
 // ---------- rendering the thread ----------
 function renderQuestion(question) {
@@ -313,6 +348,7 @@ function ask(rawQuestion) {
   const question = rawQuestion.trim();
   if (session.busy || question.length < 3) return false;
   setView('chat');
+  setLocked(true);
   closeOverlays();
   renderQuestion(question);
   const entry = {
@@ -337,6 +373,7 @@ function newConversation() {
   renderPanel();
   closeOverlays();
   app.classList.remove('rail-expanded');
+  setLocked(false);
   setView('welcome');
   welcomeInput.focus();
 }
@@ -354,6 +391,7 @@ document.querySelectorAll('.chip').forEach((chip) => {
   chip.addEventListener('click', () => ask(chip.textContent));
 });
 document.getElementById('new-chat').addEventListener('click', newConversation);
+document.getElementById('toast-new-chat').addEventListener('click', newConversation);
 document.getElementById('rail-chat').addEventListener('click', closeOverlays);
 document.getElementById('menu-btn').addEventListener('click', () => {
   app.classList.add('nav-open');
